@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;500;700;800&family=Fira+Code:wght@300;400;500&display=swap');
+
+:root {
+  --gold: #FACC15;
+  --gold-dim: #b8940f;
+  --black: #000000;
+  --surface: #0a0a0a;
+  --border: rgba(250,204,21,0.12);
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'Syne', sans-serif;
+  --font-mono: 'Fira Code', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; overflow: hidden; background: #000; color: #fff; font-family: var(--font-body); }
+
+/* Custom scrollbar for panels that need it */
+.panel-scroll { overflow-y: auto; }
+.panel-scroll::-webkit-scrollbar { width: 3px; }
+.panel-scroll::-webkit-scrollbar-track { background: transparent; }
+.panel-scroll::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+::selection { background: #FACC15; color: #000; }
+
+/* --- SCAN LINE overlay for futuristic feel --- */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+  pointer-events: none; z-index: 9998;
+}
+
+/* Panel enter/exit transitions */
+.panel-enter { animation: panelIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.panel-exit { animation: panelOut 0.35s cubic-bezier(0.7, 0, 1, 0.3) forwards; }
+
+@keyframes panelIn {
+  from { opacity: 0; transform: translateX(40px) scale(0.98); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes panelOut {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(-30px); }
+}
+
+/* Glitch text effect */
+.glitch {
+  position: relative;
+}
+.glitch::before, .glitch::after {
+  content: attr(data-text);
+  position: absolute; left: 0; top: 0;
+  width: 100%; height: 100%;
+  clip-path: polygon(0 30%, 100% 30%, 100% 50%, 0 50%);
+}
+.glitch::before { color: #FACC15; animation: glitch1 3s infinite; }
+.glitch::after  { color: #fff; animation: glitch2 3s infinite; }
+@keyframes glitch1 { 0%,95%,100%{transform:translateX(0)} 96%{transform:translateX(-3px)} 97%{transform:translateX(3px)} }
+@keyframes glitch2 { 0%,93%,100%{transform:translateX(0)} 94%{transform:translateX(3px)} 95%{transform:translateX(-2px)} }
+
+/* Typewriter cursor blink */
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+.cursor { animation: blink 1s step-end infinite; }
+
+/* Gold shimmer for borders */
+@keyframes borderShimmer {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.shimmer-border {
+  background: linear-gradient(90deg, rgba(250,204,21,0.1), rgba(250,204,21,0.6), rgba(250,204,21,0.1));
+  background-size: 200% 100%;
+  animation: borderShimmer 2s linear infinite;
+}
+
+/* HEX background pattern */
+.hex-bg {
+  background-color: #000;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cg fill-rule='evenodd'%3E%3Cg id='hexagons' fill='%23facc15' fill-opacity='0.03' fill-rule='nonzero'%3E%3Cpath d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.35L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.35V0h-2zm0 49v-8l12.99-7.5H28v2.31h-.01L17 42.15V49h-2z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Progress bar animation */
+@keyframes growWidth { from { width: 0 } to { width: var(--w) } }
+.grow-bar { animation: growWidth 1.2s cubic-bezier(0.16,1,0.3,1) forwards; animation-delay: var(--delay, 0s); width: 0; }
+
+/* Floating label animation for sidebar */
+@keyframes labelFloat { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
