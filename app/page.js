@@ -1,5 +1,6 @@
+import Image from "next/image";
 import LandingEffects from "./landing-effects";
-import me from "./images/hero.png";
+import heroImage from "./images/hero.png";
 
 const navLinks = [
   { href: "#home", label: "Home" },
@@ -335,7 +336,13 @@ export default function Page() {
 
               <div className="hero-portrait">
                 <div className="hero-portrait-frame">
-                  <img src={me.src} alt="Eisha, Software Engineer" />
+                  <Image
+                    src={heroImage}
+                    alt="Eisha, Software Engineer"
+                    fill
+                    priority
+                    sizes="(max-width: 900px) 260px, 540px"
+                  />
                   <span className="hero-portrait-badge">
                     <span className="dot" aria-hidden="true"></span>
                     Open to work
